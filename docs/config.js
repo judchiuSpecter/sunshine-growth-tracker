@@ -11,5 +11,5 @@
    Without a key, the app works fully offline — just no auto-sync between devices.
    ============================================================ */
 window.SUNSHINE_CONFIG = {
-  dropboxAppKey: '', // <-- paste your Dropbox app key here
+  dropboxAppKey: 'ccdp3z2bsw1b6z5',
 };
