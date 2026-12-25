@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sunshine — Mockup</title>
+<link rel="icon" type="image/jpeg" href="assets/icon.jpg">
+<link rel="apple-touch-icon" href="assets/icon.jpg">
+<style>
+  :root{
+    --green:#2f6f4f; --green-dk:#204d37; --green-lt:#e7f2ec;
+    --blue:#2f6f9f; --blue-lt:#e8f1f8;
+    --red:#b8463f; --red-lt:#fbeaea;
+    --orange:#c98a2b; --orange-lt:#fbf0dd;
+    --gray:#73787c; --gray-lt:#eef0f1;
+    --ink:#23302a; --paper:#fbfaf6; --card:#ffffff; --line:#e2e2dc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:#d9dbd4; color:var(--ink); display:flex; justify-content:center; padding:24px 8px;
+  }
+  .phone{
+    width:390px; max-width:100%; background:var(--paper); border-radius:36px; box-shadow:0 20px 60px rgba(0,0,0,.35);
+    overflow:hidden; border:8px solid #111; position:relative; display:flex; flex-direction:column; height:812px;
+  }
+  .statusbar{height:14px;background:#111;}
+  header{
+    background:var(--green); color:#fff; padding:14px 16px 12px; position:relative;
+  }
+  header .top-row{display:flex; justify-content:space-between; align-items:center;}
+  header h1{font-size:18px; margin:0; font-weight:700; letter-spacing:.3px; display:flex; align-items:center; gap:8px;}
+  header .app-icon{width:28px; height:28px; border-radius:8px; object-fit:cover; box-shadow:0 1px 4px rgba(0,0,0,.25);}
+  header .sub{font-size:12px; opacity:.85; margin-top:2px;}
+  .sync-pill{
+    display:inline-flex; align-items:center; gap:5px; font-size:10.5px; background:rgba(255,255,255,.16);
+    border-radius:20px; padding:3px 9px; margin-top:6px; cursor:pointer;
+  }
+  .sync-pill .dot{width:6px; height:6px; border-radius:50%; background:#8be28b;}
+  .sync-pill.pending .dot{background:#ffd43b;}
+  .sync-pill.off .dot{background:#d9d9d9;}
+  .notes-toggle{
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4); color:#fff;
+    border-radius:20px; padding:5px 10px; font-size:11px; cursor:pointer;
+  }
+  .notes-toggle.on{ background:#ffd43b; color:#4a3b00; border-color:#ffd43b; font-weight:700;}
+  .screens{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; position:relative;}
+  .screen{display:none; padding:14px 14px 90px;}
+  .screen.active{display:block;}
+  nav.tabbar{
+    position:absolute; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line);
+    display:flex; justify-content:space-around; padding:6px 2px 10px;
+  }
+  nav.tabbar button{
+    background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:2px;
+    font-size:10px; color:var(--gray); cursor:pointer; padding:4px 6px; flex:1;
+  }
+  nav.tabbar button .ic{font-size:19px;}
+  nav.tabbar button.active{color:var(--green-dk); font-weight:700;}
+
+  h2.section-title{font-size:13px; text-transform:uppercase; letter-spacing:.6px; color:var(--gray); margin:18px 0 8px;}
+  h2.section-title:first-child{margin-top:4px;}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:10px;
+    position:relative;
+  }
+  .card.clickable{cursor:pointer;}
+  .card.clickable:active{background:#f3f4ef;}
+
+  /* ---- Status screen ---- */
+  .banner{
+    border-radius:16px; padding:14px; margin-bottom:12px; color:#fff; position:relative; overflow:hidden;
+  }
+  .banner.succession{background:linear-gradient(135deg,#2f6f4f,#1f5038);}
+  .banner .tag{font-size:10px; text-transform:uppercase; letter-spacing:.5px; opacity:.85; font-weight:700;}
+  .banner h3{margin:4px 0 6px; font-size:16px;}
+  .banner p{margin:0; font-size:12.5px; line-height:1.5; opacity:.95;}
+  .banner .pill-row{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;}
+  .mini-pill{background:rgba(255,255,255,.22); border-radius:20px; padding:4px 9px; font-size:11px;}
+
+  .stat-row{display:flex; gap:10px; margin-bottom:4px;}
+  .stat-box{flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; text-align:center;}
+  .stat-box .num{font-size:20px; font-weight:800; color:var(--green-dk);}
+  .stat-box .lbl{font-size:10px; color:var(--gray); margin-top:2px;}
+
+  .frost-card{
+    background:linear-gradient(135deg,#2f6f9f,#1d4f72); color:#fff; border-radius:16px; padding:14px 16px; margin-bottom:12px;
+    display:flex; align-items:center; gap:14px; position:relative; overflow:hidden;
+  }
+  .frost-card .ic{font-size:30px; line-height:1;}
+  .frost-card .big{font-size:26px; font-weight:800; line-height:1;}
+  .frost-card .big span{font-size:13px; font-weight:600; opacity:.85;}
+  .frost-card .lab{font-size:11px; opacity:.85; margin-top:2px;}
+  .frost-card .date{font-size:10.5px; opacity:.7; margin-top:5px;}
+
+  .status-item{display:flex; align-items:center; gap:10px;}
+  .status-item .emoji{font-size:22px; width:30px; text-align:center;}
+  .status-item .body{flex:1;}
+  .status-item .title{font-weight:700; font-size:13.5px;}
+  .status-item .meta{font-size:11.5px; color:var(--gray); margin-top:1px;}
+  .chev{color:var(--gray); font-size:16px;}
+
+  .badge{
+    display:inline-block; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:20px; letter-spacing:.2px;
+  }
+  .badge.new{background:var(--gray-lt); color:var(--gray);}
+  .badge.germinated{background:var(--blue-lt); color:var(--blue);}
+  .badge.failed{background:var(--red-lt); color:var(--red);}
+  .badge.reseed{background:var(--orange-lt); color:var(--orange);}
+  .badge.success{background:var(--green-lt); color:var(--green-dk);}
+  .badge.ready{background:#fff4cc; color:#8a6400;}
+  .badge.clickable{cursor:pointer; border:none; font-family:inherit; -webkit-tap-highlight-color:transparent;}
+  .badge.clickable:active{filter:brightness(.92);}
+
+  /* ---- Data table (Grow / Harvest) ---- */
+  .dtable{width:100%; border-collapse:collapse; font-size:12px;}
+  .dtable th{
+    text-align:left; font-size:9.5px; text-transform:uppercase; letter-spacing:.3px; color:var(--gray);
+    padding:0 5px 5px; font-weight:700; position:sticky; top:0; background:var(--paper);
+  }
+  .dtable th.tnum, .dtable th.tstatus{text-align:right;}
+  .dtable td{padding:5px; border-top:1px solid var(--line); vertical-align:middle; white-space:nowrap;}
+  .dtable tr:active td{background:#f0f1ec;}
+  .dtable td.tplant{
+    font-weight:700; color:var(--ink); max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer;
+  }
+  .dtable td.cid{color:var(--gray); font-size:11px;}
+  .dtable td.tnum{text-align:right; font-variant-numeric:tabular-nums;}
+  .dtable td.tdate{color:var(--gray); font-variant-numeric:tabular-nums; white-space:nowrap; font-size:11px;}
+  .dtable .statcell{text-align:right; width:1%;}
+  .table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -14px; padding:0 14px;}
+
+  /* Native select styled as a compact colored status chip — tapping opens the OS picker (fast on Android) */
+  .status-select{
+    appearance:none; -webkit-appearance:none; border:none; border-radius:20px; font-size:10.5px; font-weight:700;
+    padding:5px 20px 5px 9px; cursor:pointer; background-repeat:no-repeat; background-position:right 7px center; background-size:9px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'><path d='M0 0l5 6 5-6z' fill='%23999'/></svg>");
+  }
+  .status-select.new{background-color:var(--gray-lt); color:var(--gray);}
+  .status-select.germinated{background-color:var(--green-lt); color:var(--green-dk);}
+  .status-select.failed{background-color:var(--red-lt); color:var(--red);}
+  .status-select.reseed{background-color:var(--orange-lt); color:var(--orange);}
+
+  .table-divider td{
+    padding:14px 5px 4px; border-top:none; font-size:9.5px; text-transform:uppercase; letter-spacing:.5px;
+    color:var(--gray); font-weight:700;
+  }
+  .table-divider td::after{content:""; display:block; height:1px; background:var(--line); margin-top:5px;}
+
+  /* ---- Grow screen ---- */
+  .filter-chips{display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px;}
+  .chip{
+    flex:0 0 auto; border:1px solid var(--line); background:#fff; border-radius:20px; padding:6px 12px; font-size:12px; cursor:pointer; white-space:nowrap;
+  }
+  .chip.active{background:var(--green); color:#fff; border-color:var(--green);}
+
+  .grow-card{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+  .grow-card .left .pname{font-weight:700; font-size:14px;}
+  .grow-card .left .cid{font-size:11px; color:var(--gray); margin-top:1px;}
+  .grow-card .left .dates{font-size:11px; color:var(--gray); margin-top:5px;}
+  .progress-track{height:5px; background:var(--gray-lt); border-radius:4px; margin-top:7px; overflow:hidden;}
+  .progress-fill{height:100%; background:var(--green); border-radius:4px;}
+
+  .fab{
+    position:absolute; right:16px; bottom:84px; width:52px; height:52px; border-radius:50%; background:var(--green);
+    color:#fff; font-size:26px; display:flex; align-items:center; justify-content:center; border:none; box-shadow:0 6px 16px rgba(32,77,55,.4); cursor:pointer; z-index:5;
+  }
+
+  /* ---- Sheet / overlay ---- */
+  .overlay{
+    position:absolute; inset:0; background:rgba(0,0,0,.35); display:none; z-index:20; align-items:flex-end;
+  }
+  .overlay.show{display:flex;}
+  .sheet{
+    background:#fff; width:100%; max-height:88%; border-radius:20px 20px 0 0; padding:16px 16px 24px; overflow-y:auto;
+    animation:up .18s ease-out;
+  }
+  @keyframes up{from{transform:translateY(30px); opacity:0;} to{transform:translateY(0); opacity:1;}}
+  .sheet-handle{width:38px; height:4px; background:var(--line); border-radius:3px; margin:0 auto 12px;}
+  .sheet h3{margin:0 0 4px; font-size:17px;}
+  .field{margin-bottom:12px;}
+  .field label{display:block; font-size:11.5px; color:var(--gray); margin-bottom:4px; font-weight:600;}
+  .field input, .field select, .field textarea{
+    width:100%; border:1px solid var(--line); border-radius:10px; padding:9px 10px; font-size:14px; font-family:inherit; background:#fafaf8;
+  }
+  .status-pick{display:flex; flex-wrap:wrap; gap:6px;}
+  .status-pick .opt{
+    border:1.5px solid var(--line); border-radius:20px; padding:6px 12px; font-size:12px; cursor:pointer;
+  }
+  .status-pick .opt.sel{border-color:var(--green); background:var(--green-lt); color:var(--green-dk); font-weight:700;}
+  .btn-primary{
+    width:100%; background:var(--green); color:#fff; border:none; border-radius:12px; padding:12px; font-size:14.5px; font-weight:700; margin-top:6px; cursor:pointer;
+  }
+  .btn-secondary{
+    width:100%; background:#fff; color:var(--gray); border:1px solid var(--line); border-radius:12px; padding:10px; font-size:13px; margin-top:8px; cursor:pointer;
+  }
+  .companion-hint{
+    background:var(--blue-lt); border-radius:10px; padding:10px 12px; font-size:12px; margin-top:4px; color:#1d4a68;
+  }
+  .companion-hint b{display:block; margin-bottom:3px; font-size:11px; text-transform:uppercase; letter-spacing:.4px;}
+  .companion-hint .good{color:#1d6b3b;}
+  .companion-hint .avoid{color:var(--red);}
+
+  /* ---- Harvest screen ---- */
+  .harvest-row{display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--line); font-size:13px;}
+  .harvest-row:last-child{border-bottom:none;}
+  .harvest-row .hp{font-weight:600;}
+  .harvest-row .hd{color:var(--gray); font-size:11px;}
+  .harvest-row .hw{font-weight:700; color:var(--green-dk);}
+
+  /* ---- Bar chart: weekly trend ---- */
+  .chart-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 12px 10px; margin-bottom:10px;}
+  .chart-card .chead{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
+  .chart-card .chead .ctitle{font-size:12.5px; font-weight:700;}
+  .chart-card .chead .ctotal{font-size:11px; color:var(--gray);}
+  .bars{display:flex; align-items:flex-end; gap:7px; height:110px; padding:0 2px;}
+  .bars .bar-col{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
+  .bars .bar-col .val{font-size:9.5px; color:var(--gray); margin-bottom:3px; font-weight:600;}
+  .bars .bar-col .bar{width:100%; max-width:26px; background:var(--green); border-radius:5px 5px 2px 2px; transition:height .3s;}
+  .bars .bar-col .bar.current{background:var(--green-dk);}
+  .bars .bar-col .wk{font-size:9px; color:var(--gray); margin-top:5px;}
+
+  /* ---- Bar chart: by plant (horizontal) ---- */
+  .hbar-row{margin-bottom:9px;}
+  .hbar-row .hbtop{display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:3px;}
+  .hbar-row .hbtop .hbname{font-weight:600;}
+  .hbar-row .hbtop .hbval{color:var(--gray); font-variant-numeric:tabular-nums;}
+  .hbar-track{height:8px; background:var(--gray-lt); border-radius:5px; overflow:hidden;}
+  .hbar-fill{height:100%; background:var(--green); border-radius:5px; transition:width .25s;}
+
+  .section-divider{border:none; border-top:1px solid var(--line); margin:16px 0;}
+
+  /* ---- Catalog ---- */
+  .search-box{
+    display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 12px; margin-bottom:12px;
+  }
+  .search-box input{border:none; outline:none; font-size:14px; flex:1; background:transparent;}
+  .cat-row{display:flex; justify-content:space-between; align-items:center; padding:10px 2px; border-bottom:1px solid var(--line); cursor:pointer;}
+  .cat-row:last-child{border-bottom:none;}
+  .cat-row .cn{font-weight:600; font-size:13.5px;}
+  .cat-row .cm{font-size:11px; color:var(--gray);}
+  .tagrow{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
+  .tag{font-size:10.5px; padding:3px 8px; border-radius:20px;}
+  .tag.good{background:var(--green-lt); color:var(--green-dk);}
+  .tag.avoid{background:var(--red-lt); color:var(--red);}
+
+  /* ---- Settings ---- */
+  .set-row{display:flex; justify-content:space-between; align-items:center; padding:12px 2px; border-bottom:1px solid var(--line);}
+  .set-row:last-child{border-bottom:none;}
+  .set-row .sl{font-size:13.5px; font-weight:600;}
+  .set-row .sv{font-size:12.5px; color:var(--gray);}
+
+  /* ---- Sticky notes ---- */
+  .note{
+    display:none; position:absolute; background:#fff3a0; border:1px solid #e0c93f; box-shadow:0 3px 8px rgba(0,0,0,.2);
+    border-radius:4px; padding:8px 10px; font-size:11px; line-height:1.4; width:170px; z-index:30; color:#4a3b00; transform:rotate(-1.2deg);
+  }
+  .note::before{content:"📌"; position:absolute; top:-10px; left:-6px; font-size:14px;}
+  body.notes-on .note{display:block;}
+  .note b{display:block; font-size:10.5px; text-transform:uppercase; margin-bottom:3px; letter-spacing:.3px;}
+
+  .empty-note-strip{font-size:11px; color:var(--gray); text-align:center; padding:10px 0;}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"></div>
+  <header>
+    <div class="top-row">
+      <div>
+        <h1><img src="assets/icon.jpg" class="app-icon" alt="Sunshine icon"> Sunshine</h1>
+        <div class="sub">Growth Tracker</div>
+        <div class="sync-pill" id="syncPill" onclick="simulateSync()"><span class="dot"></span><span id="syncLabel">Synced · opened just now</span></div>
+      </div>
+      <button class="notes-toggle" id="notesToggle" onclick="toggleNotes()">💡 Design Notes</button>
+    </div>
+  </header>
+
+  <div class="screens">
+
+    <!-- ============ STATUS SCREEN ============ -->
+    <section class="screen active" id="screen-status">
+
+      <div class="frost-card">
+        <div class="ic">❄️</div>
+        <div>
+          <div class="big">117 <span>days to first frost</span></div>
+          <div class="lab">Season clock for succession planting</div>
+          <div class="date">Estimated Oct 10, 2026 · Zone 5b</div>
+        </div>
+      </div>
+
+      <div class="note" style="top:6px; right:10px;">
+        <b>Note applied</b>
+        Succession banner was tied to a specific tray finishing — replaced with suggestions based on today's date vs. each plant's own sow window and days-to-maturity from the Catalog, so it's not dependent on a tray event to show up.
+      </div>
+
+      <div class="banner succession">
+        <div class="tag">What to sow today</div>
+        <h3>5 crops fit your window right now</h3>
+        <p>Today is Jun 16 · 116 days left before first frost (Oct 10). These still have enough time to mature outside if sown this week:</p>
+        <div class="pill-row">
+          <span class="mini-pill">Heirloom Arugula (28d)</span>
+          <span class="mini-pill">Curly Leaf Mustard (30d)</span>
+          <span class="mini-pill">Green Bunching Onion (60d)</span>
+          <span class="mini-pill">German Giant Radish (45d)</span>
+        </div>
+      </div>
+
+      <div class="note" style="top:270px; left:10px;">
+        <b>Open Q</b>
+        Each plant has its own days-to-maturity from the Catalog (e.g. Arugula 28d vs. Asparagus a perennial) — this list is just "days left ≥ that plant's days-to-maturity, plus a buffer." Want that buffer to be a fixed number of days (e.g. +10) for every plant, or something you tune per-plant later?
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">6</div><div class="lbl">Active trays</div></div>
+        <div class="stat-box"><div class="num">2</div><div class="lbl">Ready to sow</div></div>
+        <div class="stat-box"><div class="num">1</div><div class="lbl">Needs attention</div></div>
+      </div>
+
+      <h2 class="section-title">Ready to sow outside</h2>
+      <div class="card clickable" onclick="go('grow')">
+        <div class="status-item">
+          <div class="emoji">☀️</div>
+          <div class="body">
+            <div class="title">Heirloom Arugula — 3882</div>
+            <div class="meta">Germinated 14 days ago · past last frost (Apr 28) · <span class="badge ready">Ready</span></div>
+          </div>
+          <div class="chev">›</div>
+        </div>
+      </div>
+      <div class="card clickable" onclick="go('grow')">
+        <div class="status-item">
+          <div class="emoji">☀️</div>
+          <div class="body">
+            <div class="title">Flat-Leaf Parsley — C1</div>
+            <div class="meta">Germinated 21 days ago · hardened off · <span class="badge ready">Ready</span></div>
+          </div>
+          <div class="chev">›</div>
+        </div>
+      </div>
+
+      <div class="note" style="top:530px; left:14px;">
+        <b>Open Q</b>
+        "Ready to sow" = germinated + N days + after last-frost rule. Is N (hardening-off days) the same for every plant, or per-plant?
+      </div>
+
+      <h2 class="section-title">Harvesting soon</h2>
+      <div class="card clickable" onclick="go('grow')">
+        <div class="status-item">
+          <div class="emoji">🧺</div>
+          <div class="body">
+            <div class="title">Green Asparagus — R1</div>
+            <div class="meta">Est. maturity in 3 days (sown Mar 1, 80d crop per Catalog)</div>
+          </div>
+          <div class="chev">›</div>
+        </div>
+      </div>
+      <div class="card clickable" onclick="go('grow')">
+        <div class="status-item">
+          <div class="emoji">🧺</div>
+          <div class="body">
+            <div class="title">French Sorrel — D3</div>
+            <div class="meta">Est. maturity in 6 days (sown Apr 20, 45d crop per Catalog)</div>
+          </div>
+          <div class="chev">›</div>
+        </div>
+      </div>
+
+      <div class="note" style="top:910px; right:6px;">
+        <b>Note applied</b>
+        Every maturity estimate on this page (here and in "What to sow today") reads each plant's own days-to-maturity from the Catalog — never one fixed number for all crops.
+      </div>
+
+      <h2 class="section-title">Needs attention</h2>
+      <div class="card clickable" onclick="go('grow')">
+        <div class="status-item">
+          <div class="emoji">⚠️</div>
+          <div class="body">
+            <div class="title">Garlic Mustard — A5</div>
+            <div class="meta">Sown 16 days ago, still "New" — overdue to germinate</div>
+          </div>
+          <div class="chev">›</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ GROW SCREEN ============ -->
+    <section class="screen" id="screen-grow">
+
+      <div class="note" style="top:4px; right:8px;">
+        <b>Open Q</b>
+        Since containers ARE rows (no separate bed step) — do we need an "outdoor since" date separate from "sown" date, or is one date enough?
+      </div>
+
+      <div class="filter-chips">
+        <div class="chip active">All (6)</div>
+        <div class="chip">New (1)</div>
+        <div class="chip">Reseed (1)</div>
+        <div class="chip">Germinated (4)</div>
+        <div class="chip">Failed (1)</div>
+      </div>
+
+      <div class="table-wrap">
+      <table class="dtable" id="growTable">
+        <thead>
+          <tr><th>Plant</th><th>ID</th><th>Sown</th><th class="tstatus">Status</th></tr>
+        </thead>
+        <tbody>
+          <!-- GROUP 1: New / Reseed — freshest sowings, actively being watched -->
+          <tr>
+            <td class="tplant" onclick="openDetail(this.closest('tr'))" data-plant="Garlic Mustard">Garlic Mustard</td>
+            <td class="cid">A5</td>
+            <td class="tdate">Apr 25</td>
+            <td class="statcell">
+              <select class="status-select new" onchange="pickStatus(this)">
+                <option value="new" selected>New</option>
+                <option value="reseed">Reseed</option>
+                <option value="germinated">Germ.</option>
+                <option value="failed">Failed</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="tplant" onclick="openDetail(this.closest('tr'))" data-plant="Curly Leaf Mustard">Curly Leaf Mustard</td>
+            <td class="cid">D2</td>
+            <td class="tdate">Apr 27</td>
+            <td class="statcell">
+              <select class="status-select reseed" onchange="pickStatus(this)">
+                <option value="new">New</option>
+                <option value="reseed" selected>Reseed</option>
+                <option value="germinated">Germ.</option>
+                <option value="failed">Failed</option>
+              </select>
+            </td>
+          </tr>
+
+          <tr class="table-divider"><td colspan="4">Needs attention</td></tr>
+
+          <!-- GROUP 2: Needs attention — Failed rows, waiting on a decision (reseed it? retire it?) -->
+          <tr>
+            <td class="tplant" onclick="openDetail(this.closest('tr'))" data-plant="Blood Sorrel">Blood Sorrel</td>
+            <td class="cid">B2</td>
+            <td class="tdate">Mar 28</td>
+            <td class="statcell">
+              <select class="status-select failed" onchange="pickStatus(this)">
+                <option value="new">New</option>
+                <option value="reseed">Reseed</option>
+                <option value="germinated">Germ.</option>
+                <option value="failed" selected>Failed</option>
+              </select>
+            </td>
+          </tr>
+
+          <tr class="table-divider"><td colspan="4">Done</td></tr>
+
+          <!-- GROUP 3: Done — Germinated, nothing left to act on day-to-day -->
+          <tr>
+            <td class="tplant" onclick="openDetail(this.closest('tr'))" data-plant="Heirloom Arugula">Heirloom Arugula</td>
+            <td class="cid">3882</td>
+            <td class="tdate">Apr 10</td>
+            <td class="statcell">
+              <select class="status-select germinated" onchange="pickStatus(this)">
+                <option value="new">New</option>
+                <option value="reseed">Reseed</option>
+                <option value="germinated" selected>Germ.</option>
+                <option value="failed">Failed</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="tplant" onclick="openDetail(this.closest('tr'))" data-plant="Flat-Leaf Parsley">Flat-Leaf Parsley</td>
+            <td class="cid">C1</td>
+            <td class="tdate">Apr 2</td>
+            <td class="statcell">
+              <select class="status-select germinated" onchange="pickStatus(this)">
+                <option value="new">New</option>
+                <option value="reseed">Reseed</option>
+                <option value="germinated" selected>Germ.</option>
+                <option value="failed">Failed</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="tplant" onclick="openDetail(this.closest('tr'))" data-plant="German Giant Radish">German Giant Radish</td>
+            <td class="cid">B4</td>
+            <td class="tdate">Mar 10</td>
+            <td class="statcell">
+              <select class="status-select germinated" onchange="pickStatus(this)">
+                <option value="new">New</option>
+                <option value="reseed">Reseed</option>
+                <option value="germinated" selected>Germ.</option>
+                <option value="failed">Failed</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="tplant" onclick="openDetail(this.closest('tr'))" data-plant="Green Asparagus">Green Asparagus</td>
+            <td class="cid">R1</td>
+            <td class="tdate">Mar 1</td>
+            <td class="statcell">
+              <select class="status-select germinated" onchange="pickStatus(this)">
+                <option value="new">New</option>
+                <option value="reseed">Reseed</option>
+                <option value="germinated" selected>Germ.</option>
+                <option value="failed">Failed</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="note" style="top:50px; right:4px;">
+        <b>Note applied</b>
+        4 statuses now: New, Reseed, Germinated (green), Failed. 3 groups with dividers: New/Reseed (active), Needs Attention (Failed), Done (Germinated).
+      </div>
+      <div class="note" style="top:560px; left:10px;">
+        <b>Open Q</b>
+        Same container ID can be reused across different sowings (e.g. "A5" planted in March, harvested, then "A5" planted again in May) — each row here is one sowing event, not the container itself. Does that match how you'd expect it to behave, or should re-using an ID auto-link the old row somehow (e.g. "A5 (2nd use)")?
+      </div>
+
+      <button class="fab" onclick="openAddSheet()">+</button>
+    </section>
+
+    <!-- ============ HARVEST SCREEN ============ -->
+    <section class="screen" id="screen-harvest">
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">412g</div><div class="lbl">This week</div></div>
+        <div class="stat-box"><div class="num">6.1kg</div><div class="lbl">This season</div></div>
+        <div class="stat-box"><div class="num">23</div><div class="lbl">Harvest events</div></div>
+      </div>
+
+      <button class="btn-primary" onclick="openHarvestSheet()">+ Log a harvest</button>
+
+      <h2 class="section-title">Recent (2026)</h2>
+      <div class="table-wrap">
+      <table class="dtable">
+        <thead><tr><th>Plant</th><th>Date</th><th class="tnum">Qty</th></tr></thead>
+        <tbody>
+          <tr><td class="tplant">Garlic Scapes</td><td class="tdate">Jun 16</td><td class="tnum">18g</td></tr>
+          <tr><td class="tplant">Heirloom Arugula</td><td class="tdate">Jun 16</td><td class="tnum">5g</td></tr>
+          <tr><td class="tplant">Flat-Leaf Parsley</td><td class="tdate">Jun 16</td><td class="tnum">5g</td></tr>
+          <tr><td class="tplant">German Giant Radish</td><td class="tdate">Apr 28</td><td class="tnum">120g</td></tr>
+          <tr><td class="tplant">Green Asparagus</td><td class="tdate">Apr 24</td><td class="tnum">23g</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="filter-chips" id="chartYearChips">
+        <div class="chip" data-year="2023" onclick="pickChartYear(this)">2023</div>
+        <div class="chip" data-year="2024" onclick="pickChartYear(this)">2024</div>
+        <div class="chip" data-year="2025" onclick="pickChartYear(this)">2025</div>
+        <div class="chip active" data-year="2026" onclick="pickChartYear(this)">2026</div>
+      </div>
+
+      <h2 class="section-title">Production by crop</h2>
+      <div class="chart-card">
+        <div class="chead">
+          <div class="ctitle" id="chartYearLabel">2026</div>
+          <div class="ctotal" id="chartYearTotal">864g total</div>
+        </div>
+        <div id="chartBars">
+          <div class="hbar-row">
+            <div class="hbtop"><span class="hbname">Garlic Scapes</span><span class="hbval">393g</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:100%"></div></div>
+          </div>
+          <div class="hbar-row">
+            <div class="hbtop"><span class="hbname">German Giant Radish</span><span class="hbval">243g</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:62%"></div></div>
+          </div>
+          <div class="hbar-row">
+            <div class="hbtop"><span class="hbname">Blue Banana Haskap</span><span class="hbval">125g</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:32%"></div></div>
+          </div>
+          <div class="hbar-row">
+            <div class="hbtop"><span class="hbname">Green Asparagus</span><span class="hbval">103g</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:26%"></div></div>
+          </div>
+          <div class="hbar-row" style="margin-bottom:0;">
+            <div class="hbtop"><span class="hbname">Flat-Leaf Parsley</span><span class="hbval">13g</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:4%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-secondary" onclick="openFullHarvestList()">View full history →</button>
+    </section>
+
+    <!-- ============ CATALOG SCREEN ============ -->
+    <section class="screen" id="screen-catalog">
+      <div class="search-box">🔍 <input placeholder="Search 673 plants..." oninput="filterCatalog(this.value)"></div>
+
+      <div class="note" style="top:4px; right:8px;">
+        <b>Open Q</b>
+        Companion-plant dataset: start from a generic public chart, then let you correct/add entries as you go?
+      </div>
+
+      <div id="catalogList">
+        <div class="cat-row" onclick="openCatalogDetail('Heirloom Arugula')">
+          <div><div class="cn">Heirloom Arugula</div><div class="cm">28 days · direct sow</div></div><div class="chev">›</div>
+        </div>
+        <div class="cat-row" onclick="openCatalogDetail('German Giant Radish')">
+          <div><div class="cn">German Giant Radish</div><div class="cm">45 days · direct sow</div></div><div class="chev">›</div>
+        </div>
+        <div class="cat-row" onclick="openCatalogDetail('Green Asparagus')">
+          <div><div class="cn">Green Asparagus</div><div class="cm">Perennial · transplant crowns</div></div><div class="chev">›</div>
+        </div>
+        <div class="cat-row" onclick="openCatalogDetail('Flat-Leaf Parsley')">
+          <div><div class="cn">Flat-Leaf Parsley</div><div class="cm">75 days · transplant</div></div><div class="chev">›</div>
+        </div>
+        <div class="cat-row" onclick="openCatalogDetail('Blood Sorrel')">
+          <div><div class="cn">Blood Sorrel</div><div class="cm">60 days · transplant</div></div><div class="chev">›</div>
+        </div>
+        <div class="cat-row" onclick="openCatalogDetail('Chinese Artichoke')">
+          <div><div class="cn">Chinese Artichoke</div><div class="cm">Perennial tuber</div></div><div class="chev">›</div>
+        </div>
+        <div class="cat-row" onclick="openCatalogDetail('Garlic Mustard')">
+          <div><div class="cn">Garlic Mustard</div><div class="cm">50 days · direct sow</div></div><div class="chev">›</div>
+        </div>
+      </div>
+      <div class="empty-note-strip">673 items imported from your Items sheet — showing a sample for the mockup</div>
+    </section>
+
+    <!-- ============ SETTINGS SCREEN ============ -->
+    <section class="screen" id="screen-settings">
+      <h2 class="section-title">Frost dates (for sow timing)</h2>
+      <div class="card">
+        <div class="set-row"><div class="sl">Last frost (spring)</div><div class="sv">Apr 28 ✎</div></div>
+        <div class="set-row"><div class="sl">First frost (fall)</div><div class="sv">Oct 10 ✎</div></div>
+        <div class="set-row"><div class="sl">Zone</div><div class="sv">5b ✎</div></div>
+      </div>
+
+      <h2 class="section-title">Data</h2>
+      <div class="card">
+        <div class="set-row"><div class="sl">Local storage</div><div class="sv">1.2 MB used</div></div>
+      </div>
+      <button class="btn-primary">⬇ Export backup (.json)</button>
+      <button class="btn-secondary">⬆ Import backup</button>
+
+      <div class="note" style="top:280px; left:10px;">
+        <b>Open Q</b>
+        Earlier you said "syncable" just means easy backup/export — is manual export/import enough, or do you want it to remind you (e.g. weekly)?
+      </div>
+
+      <h2 class="section-title">History</h2>
+      <div class="card">
+        <div class="set-row"><div class="sl">Imported years</div><div class="sv">2023 – 2026</div></div>
+        <div class="set-row"><div class="sl">Current year</div><div class="sv">2026 (auto, by date)</div></div>
+        <div class="set-row"><div class="sl">Total harvest records</div><div class="sv">~700</div></div>
+      </div>
+
+      <div class="note" style="top:720px; left:10px;">
+        <b>Note applied</b>
+        No manual "Start new year" button — the year rolls over automatically on Jan 1, based on today's date. Harvest's Recent list and default chart year just follow the calendar. The only thing that happens at rollover: any Grow row still sitting in New or Reseed (never resolved) gets auto-marked Failed, so it surfaces under "Needs attention" for you to reseed or retire — nothing silently vanishes.
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="tabbar">
+    <button class="active" data-s="status" onclick="go('status')"><span class="ic">🏠</span>Status</button>
+    <button data-s="grow" onclick="go('grow')"><span class="ic">🌱</span>Grow</button>
+    <button data-s="harvest" onclick="go('harvest')"><span class="ic">🧺</span>Harvest</button>
+    <button data-s="catalog" onclick="go('catalog')"><span class="ic">📖</span>Catalog</button>
+    <button data-s="settings" onclick="go('settings')"><span class="ic">⚙️</span>Settings</button>
+  </nav>
+
+  <!-- ===== Add Grow Sheet ===== -->
+  <div class="overlay" id="addOverlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h3>New seed / planting</h3>
+      <div class="field">
+        <label>Plant</label>
+        <input list="plantList" placeholder="Start typing a plant name..." oninput="showCompanionHint(this.value)">
+        <datalist id="plantList">
+          <option value="Heirloom Arugula"><option value="German Giant Radish">
+          <option value="Green Asparagus"><option value="Flat-Leaf Parsley">
+        </datalist>
+      </div>
+      <div class="field" id="companionArea" style="display:none"></div>
+      <div class="field">
+        <label>Container ID</label>
+        <input placeholder="e.g. 3882 or Tray A123">
+      </div>
+      <div class="field">
+        <label>Date sown</label>
+        <input type="date" value="2026-05-25">
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <div class="status-pick">
+          <div class="opt sel">New</div><div class="opt">Reseed</div><div class="opt">Germinated</div><div class="opt">Failed</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Notes (optional)</label>
+        <textarea rows="2" placeholder="e.g. south window, bottom heat"></textarea>
+      </div>
+      <button class="btn-primary" onclick="closeSheet('addOverlay'); queueSync();">Save</button>
+      <button class="btn-secondary" onclick="closeSheet('addOverlay')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ===== Detail Sheet (tap a grow card) ===== -->
+  <div class="overlay" id="detailOverlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h3 id="detailTitle">Plant name</h3>
+      <div style="font-size:12px; color:var(--gray); margin-bottom:12px;">Tray A2 · Sown Apr 10</div>
+      <div class="field">
+        <label>Update status</label>
+        <div class="status-pick">
+          <div class="opt">New</div><div class="opt">Reseed</div><div class="opt sel">Germinated</div><div class="opt">Failed</div>
+        </div>
+      </div>
+      <div class="companion-hint">
+        <b>Companion planting</b>
+        <span class="good">✓ Good with: Lettuce, Peas, Carrots</span><br>
+        <span class="avoid">✗ Avoid: nothing notable</span>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label>Notes</label>
+        <textarea rows="2">South window tray, bottom heat mat</textarea>
+      </div>
+      <button class="btn-primary" onclick="closeSheet('detailOverlay')">Save changes</button>
+      <button class="btn-secondary" onclick="closeSheet('detailOverlay')">Close</button>
+    </div>
+  </div>
+
+  <!-- ===== Harvest Sheet ===== -->
+  <div class="overlay" id="harvestOverlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h3>Log a harvest</h3>
+      <div class="field">
+        <label>Plant</label>
+        <input list="plantList" placeholder="e.g. Heirloom Arugula">
+      </div>
+      <div class="field">
+        <label>Weight</label>
+        <input type="number" placeholder="e.g. 25">
+      </div>
+      <div class="field">
+        <label>Unit</label>
+        <select><option>g</option><option>kg</option><option>oz</option><option>lb</option><option>count</option></select>
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" value="2026-06-16">
+      </div>
+      <button class="btn-primary" onclick="closeSheet('harvestOverlay')">Save harvest</button>
+      <button class="btn-secondary" onclick="closeSheet('harvestOverlay')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ===== Catalog Detail Sheet ===== -->
+  <div class="overlay" id="catalogOverlay">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <h3 id="catTitle">Heirloom Arugula</h3>
+      <div style="font-size:12.5px; color:var(--gray); margin:4px 0 12px;" id="catMeta">28 days to maturity · direct sow</div>
+
+      <div style="font-size:12.5px; margin-bottom:10px;"><b>Sow outside:</b> 2–4 weeks before last frost, or succession every 2 weeks through fall</div>
+
+      <b style="font-size:11px; text-transform:uppercase; color:var(--gray);">Companions</b>
+      <div class="tagrow">
+        <span class="tag good">✓ Lettuce</span><span class="tag good">✓ Peas</span><span class="tag good">✓ Carrots</span><span class="tag good">✓ Beets</span>
+        <span class="tag avoid">✗ none notable</span>
+      </div>
+
+      <button class="btn-primary" onclick="closeSheet('catalogOverlay'); openAddSheet();">+ Start this plant</button>
+      <button class="btn-secondary" onclick="closeSheet('catalogOverlay')">Close</button>
+    </div>
+  </div>
+
+  <!-- ===== Full Harvest History Sheet ===== -->
+  <div class="overlay" id="harvestHistoryOverlay">
+    <div class="sheet" style="max-height:92%;">
+      <div class="sheet-handle"></div>
+      <h3>Full harvest history</h3>
+      <div class="filter-chips" id="yearChips" style="margin-top:10px;">
+        <div class="chip active" data-year="all" onclick="pickYear(this)">All years</div>
+        <div class="chip" data-year="2026" onclick="pickYear(this)">2026</div>
+        <div class="chip" data-year="2025" onclick="pickYear(this)">2025</div>
+        <div class="chip" data-year="2024" onclick="pickYear(this)">2024</div>
+        <div class="chip" data-year="2023" onclick="pickYear(this)">2023</div>
+      </div>
+      <div class="search-box">🔍 <input placeholder="Filter by plant..." oninput="filterHarvestHistory(this.value)"></div>
+      <div class="table-wrap">
+      <table class="dtable" id="harvestHistoryTable">
+        <thead><tr><th>Plant</th><th>Date</th><th class="tnum">Qty</th></tr></thead>
+        <tbody>
+          <tr data-year="2026"><td class="tplant">Garlic Scapes</td><td class="tdate">Jun 16, 2026</td><td class="tnum">18g</td></tr>
+          <tr data-year="2026"><td class="tplant">Heirloom Arugula</td><td class="tdate">Jun 16, 2026</td><td class="tnum">5g</td></tr>
+          <tr data-year="2026"><td class="tplant">Flat-Leaf Parsley</td><td class="tdate">Jun 16, 2026</td><td class="tnum">5g</td></tr>
+          <tr data-year="2026"><td class="tplant">Garlic Scapes</td><td class="tdate">Jun 15, 2026</td><td class="tnum">342g</td></tr>
+          <tr data-year="2026"><td class="tplant">Blue Banana Haskap</td><td class="tdate">Jun 10, 2026</td><td class="tnum">125g</td></tr>
+          <tr data-year="2026"><td class="tplant">Garlic Scapes</td><td class="tdate">Jun 10, 2026</td><td class="tnum">33g</td></tr>
+          <tr data-year="2026"><td class="tplant">Chinese Artichoke</td><td class="tdate">May 19, 2026</td><td class="tnum">25g</td></tr>
+          <tr data-year="2026"><td class="tplant">Green Asparagus</td><td class="tdate">May 18, 2026</td><td class="tnum">50g</td></tr>
+          <tr data-year="2026"><td class="tplant">German Giant Radish</td><td class="tdate">Apr 28, 2026</td><td class="tnum">120g</td></tr>
+          <tr data-year="2026"><td class="tplant">Green Asparagus</td><td class="tdate">Apr 24, 2026</td><td class="tnum">23g</td></tr>
+          <tr data-year="2026"><td class="tplant">Garlic Scapes</td><td class="tdate">Apr 20, 2026</td><td class="tnum">30g</td></tr>
+
+          <tr data-year="2025"><td class="tplant">Green Asparagus</td><td class="tdate">May 26, 2025</td><td class="tnum">100g</td></tr>
+          <tr data-year="2025"><td class="tplant">German Giant Radish</td><td class="tdate">Jun 10, 2025</td><td class="tnum">123g</td></tr>
+          <tr data-year="2025"><td class="tplant">Blood Sorrel</td><td class="tdate">May 23, 2025</td><td class="tnum">26g</td></tr>
+          <tr data-year="2025"><td class="tplant">Green Bunching Onion</td><td class="tdate">May 30, 2025</td><td class="tnum">11g</td></tr>
+          <tr data-year="2025"><td class="tplant">Everbearing Strawberry</td><td class="tdate">Jun 10, 2025</td><td class="tnum">10g</td></tr>
+
+          <tr data-year="2024"><td class="tplant">Long Island Improved Brussel Sprouts</td><td class="tdate">May 10, 2024</td><td class="tnum">42g</td></tr>
+          <tr data-year="2024"><td class="tplant">Fordhook White Chard</td><td class="tdate">May 10, 2024</td><td class="tnum">54g</td></tr>
+          <tr data-year="2024"><td class="tplant">Chinese Artichoke</td><td class="tdate">May 9, 2024</td><td class="tnum">6g</td></tr>
+          <tr data-year="2024"><td class="tplant">French Sorrel</td><td class="tdate">May 19, 2024</td><td class="tnum">31g</td></tr>
+
+          <tr data-year="2023"><td class="tplant">Garlic Mustard</td><td class="tdate">May 17, 2023</td><td class="tnum">132g</td></tr>
+          <tr data-year="2023"><td class="tplant">Cimmaron Lettuce</td><td class="tdate">May 20, 2023</td><td class="tnum">68g</td></tr>
+          <tr data-year="2023"><td class="tplant">Sorrel</td><td class="tdate">May 20, 2023</td><td class="tnum">22g</td></tr>
+          <tr data-year="2023"><td class="tplant">Heirloom Arugula</td><td class="tdate">May 7, 2023</td><td class="tnum">1g</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="empty-note-strip">~700 records imported from your 2023–2026 sheets — showing a sample for the mockup</div>
+      <button class="btn-secondary" onclick="closeSheet('harvestHistoryOverlay')">Close</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function go(screen){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+screen).classList.add('active');
+  document.querySelectorAll('nav.tabbar button').forEach(b=>b.classList.toggle('active', b.dataset.s===screen));
+}
+function toggleNotes(){
+  document.body.classList.toggle('notes-on');
+  document.getElementById('notesToggle').classList.toggle('on');
+}
+function openAddSheet(){ document.getElementById('addOverlay').classList.add('show'); }
+function openHarvestSheet(){ document.getElementById('harvestOverlay').classList.add('show'); }
+function openDetail(card){
+  document.getElementById('detailTitle').textContent = card.dataset.plant;
+  document.getElementById('detailOverlay').classList.add('show');
+}
+function openCatalogDetail(name){
+  document.getElementById('catTitle').textContent = name;
+  document.getElementById('catalogOverlay').classList.add('show');
+}
+function closeSheet(id){ document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click', e=>{ if(e.target===o) o.classList.remove('show'); });
+});
+document.querySelectorAll('.status-pick').forEach(group=>{
+  group.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      group.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+      opt.classList.add('sel');
+    });
+  });
+});
+document.querySelectorAll('.filter-chips').forEach(group=>{
+  group.querySelectorAll('.chip').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      group.querySelectorAll('.chip').forEach(o=>o.classList.remove('active'));
+      c.classList.add('active');
+    });
+  });
+});
+function showCompanionHint(val){
+  const area = document.getElementById('companionArea');
+  if(!val){ area.style.display='none'; return; }
+  area.style.display='block';
+  area.innerHTML = `<div class="companion-hint"><b>Companion planting for "${val}"</b><span class="good">✓ Good with: Lettuce, Peas, Carrots</span><br><span class="avoid">✗ Avoid: nothing notable</span></div>`;
+}
+function filterCatalog(q){
+  q = q.toLowerCase();
+  document.querySelectorAll('#catalogList .cat-row').forEach(row=>{
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+/* ---- Inline status change (Grow table) ---- */
+// Tapping the chip opens the native Android/OS picker directly - no custom popover needed.
+function pickStatus(select){
+  select.className = 'status-select ' + select.value;
+  queueSync();
+}
+
+/* ---- Sync pill ---- */
+function queueSync(){
+  const pill = document.getElementById('syncPill');
+  const label = document.getElementById('syncLabel');
+  pill.classList.remove('off'); pill.classList.add('pending');
+  label.textContent = 'Change saved · syncing…';
+  setTimeout(()=>{
+    pill.classList.remove('pending');
+    label.textContent = 'Synced · just now';
+  }, 900);
+}
+function simulateSync(){ queueSync(); }
+
+/* ---- Harvest chart: per-year data ---- */
+const chartDataByYear = {
+  2023: { total: '341g', bars: [
+    ['Garlic Mustard','183g',100], ['Cimmaron Lettuce','68g',37], ['Sorrel','56g',31], ['Heirloom Arugula','21g',11], ['Green Asparagus','13g',7]
+  ]},
+  2024: { total: '402g', bars: [
+    ['Fordhook White Chard','54g',100], ['Long Island Brussel Sprouts','42g',78], ['French Sorrel','31g',57], ['Blood Sorrel','26g',48], ['Chinese Artichoke','6g',11]
+  ]},
+  2025: { total: '610g', bars: [
+    ['German Giant Radish','243g',100], ['Green Asparagus','200g',82], ['Blood Sorrel','47g',19], ['Green Bunching Onion','11g',5], ['Everbearing Strawberry','10g',4]
+  ]},
+  2026: { total: '864g', bars: [
+    ['Garlic Scapes','393g',100], ['German Giant Radish','243g',62], ['Blue Banana Haskap','125g',32], ['Green Asparagus','103g',26], ['Flat-Leaf Parsley','13g',4]
+  ]},
+};
+function pickChartYear(chip){
+  document.querySelectorAll('#chartYearChips .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  const year = chip.dataset.year;
+  const data = chartDataByYear[year];
+  document.getElementById('chartYearLabel').textContent = year;
+  document.getElementById('chartYearTotal').textContent = data.total + ' total';
+  document.getElementById('chartBars').innerHTML = data.bars.map(([name,val,pct],i)=>`
+    <div class="hbar-row" style="${i===data.bars.length-1?'margin-bottom:0;':''}">
+      <div class="hbtop"><span class="hbname">${name}</span><span class="hbval">${val}</span></div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%"></div></div>
+    </div>`).join('');
+}
+
+function openFullHarvestList(){
+  // Opens pre-filtered to whichever year is currently selected in the chart above.
+  const activeChip = document.querySelector('#chartYearChips .chip.active');
+  const year = activeChip ? activeChip.dataset.year : 'all';
+  const targetChip = document.querySelector(`#yearChips .chip[data-year="${year}"]`) || document.querySelector('#yearChips .chip[data-year="all"]');
+  pickYear(targetChip);
+  document.getElementById('harvestHistoryOverlay').classList.add('show');
+}
+
+let historyYear = 'all', historyQuery = '';
+function applyHistoryFilter(){
+  document.querySelectorAll('#harvestHistoryTable tbody tr').forEach(row=>{
+    const matchesYear = historyYear === 'all' || row.dataset.year === historyYear;
+    const matchesQuery = !historyQuery || row.textContent.toLowerCase().includes(historyQuery);
+    row.style.display = (matchesYear && matchesQuery) ? '' : 'none';
+  });
+}
+function pickYear(chip){
+  document.querySelectorAll('#yearChips .chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  historyYear = chip.dataset.year;
+  applyHistoryFilter();
+}
+function filterHarvestHistory(q){
+  historyQuery = q.toLowerCase();
+  applyHistoryFilter();
+}
+</script>
+</body>
+</html>
